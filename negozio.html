@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negozio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Inserisci</a>
+    <a href="negozio.html">Negozio</a>
+    <a href="scontrino.html">Scontrino</a>
+</nav>
+
+<div class="box">
+    <h2>Negozio</h2>
+    <div id="vetrina" class="griglia"></div>
+</div>
+
+<script>
+    let dati = localStorage.getItem("prodotti");
+    let vetrina = document.getElementById("vetrina");
+
+    if (dati) {
+        let prodotti = dati.split(";");
+        for (let i = 0; i < prodotti.length; i++) {
+            let campi = prodotti[i].split("|");
+            vetrina.innerHTML += `
+                <div class="card">
+                    <h3>${campi[0]}</h3>
+                    <p>${campi[1]} €</p>
+                    <button onclick="compra('${campi[0]}', '${campi[1]}')">Compra</button>
+                </div>
+            `;
+        }
+    }
+
+    function compra(nome, prezzo) {
+        let carrello = localStorage.getItem("carrello");
+        let item = nome + "|" + prezzo;
+
+        if (carrello) {
+            carrello = carrello + ";" + item;
+        } else {
+            carrello = item;
+        }
+
+        localStorage.setItem("carrello", carrello);
+        alert("Aggiunto al carrello");
+    }
+</script>
+
+</body>
+</html>

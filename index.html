@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inserimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Inserisci</a>
+    <a href="negozio.html">Negozio</a>
+    <a href="scontrino.html">Scontrino</a>
+</nav>
+
+<div class="box">
+    <h2>Inserisci Oggetto</h2>
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="number" id="prezzo" placeholder="Prezzo">
+    <button onclick="aggiungi()">Salva</button>
+    <button onclick="localStorage.clear()" style="background:red;">Cancella Tutto</button>
+</div>
+
+<script>
+    function aggiungi() {
+        let nome = document.getElementById("nome").value;
+        let prezzo = document.getElementById("prezzo").value;
+        let record = nome + "|" + prezzo;
+        let lista = localStorage.getItem("prodotti");
+
+        if (lista) {
+            lista = lista + ";" + record;
+        } else {
+            lista = record;
+        }
+
+        localStorage.setItem("prodotti", lista);
+        document.getElementById("nome").value = "";
+        document.getElementById("prezzo").value = "";
+        alert("Salvato");
+    }
+</script>
+
+</body>
+</html>

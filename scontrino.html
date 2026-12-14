@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scontrino</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://printjs-4de6.kxcdn.com/print.min.css">
+    <script src="https://printjs-4de6.kxcdn.com/print.min.js"></script>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Inserisci</a>
+    <a href="negozio.html">Negozio</a>
+    <a href="scontrino.html">Scontrino</a>
+</nav>
+
+<div class="box">
+    <div id="scontrino">
+        <h2>Scontrino</h2>
+        <div id="lista"></div>
+        <h3 id="totale">Totale: 0 €</h3>
+    </div>
+    <button onclick="printJS('scontrino', 'html')">Stampa</button>
+    <button onclick="svuota()" style="background:orange;">Svuota Carrello</button>
+</div>
+
+<script>
+    let carrello = localStorage.getItem("carrello");
+    let lista = document.getElementById("lista");
+    let totale = 0;
+
+    if (carrello) {
+        let articoli = carrello.split(";");
+        for (let i = 0; i < articoli.length; i++) {
+            let campi = articoli[i].split("|");
+            totale += Number(campi[1]);
+            lista.innerHTML += `<p>${campi[0]} - ${campi[1]} €</p>`;
+        }
+        document.getElementById("totale").innerText = "Totale: " + totale + " €";
+    }
+
+    function svuota() {
+        localStorage.removeItem("carrello");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
